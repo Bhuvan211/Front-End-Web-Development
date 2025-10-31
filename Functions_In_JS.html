@@ -1,0 +1,40 @@
+<html>
+    <head>
+        <title>Functions In Js</title>
+
+    </head>
+    <body>
+        <h1>Functions In Js</h1> 
+        <script>
+            //normal functions in js
+            //global scoop
+            let e= 50
+            let f= 60
+            function Sum(){
+                //local scoop
+                let a= 10
+                let b= 20
+
+                document.write("I am some Function",a+b,",");
+                document.write("I am some Function",e+f,",");
+            }
+            Sum()
+            //parameterised function
+            function Add(a,b){
+                return a+b;
+            }
+            
+            document.write(Add(10,20))
+            //arrow fuctions in js
+            var Addition = ()=>{
+                document.write("I am arrow function")
+            }
+            Addition()
+            var Multi = (c,d) =>{
+                return c*d
+                
+            }
+            document.write(Multi(10,30))
+        </script>       
+    </body>
+</html>

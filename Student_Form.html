@@ -1,0 +1,80 @@
+<html>
+    <head>
+        <style>
+            h1{
+                text-align: center;
+                text-decoration: underline;
+                color:blanchedalmond ;
+
+            }
+            .container{
+                background: rgb(205, 204, 204);
+                max-width: 400px;
+                margin: 0 auto;
+                padding: 20px 30px;
+                border-radius: 8px;
+                box-shadow: 0 0 8px rgba(0,0,0,0.15);
+            }
+            label {
+                display: block;
+                margin-top: 12px;
+                margin-bottom: 4px;
+                font-weight: bold;
+            }
+            #User,#Address{
+                width: 100%;
+                /* text-align: center; */
+            }
+            button{
+                margin-top: 16px;
+                width: 100%;
+                background-color: #bf2121;
+                color: white;
+                border: none;
+                padding: 10px;
+                font-size: 16px;
+                border-radius: 4px;
+            }
+            button:hover {
+             background-color: #a21800;
+            }
+            body{
+                background-color: darkgrey;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Student Form</h1>
+        <div class="container">
+            <form id="myform">
+                <label for="myform">Reg id:</label>
+                <input id="User" placeholder="Enter Reg id" type="text" required><br>
+                <label for="myform">Student Name:</label>
+                <input id="User" placeholder="Enter Name" type="text" required><br>
+                <label for="myform">Student Course:</label>
+                <input id="User" placeholder="Enter Course" type="text" required><br>
+                <label for="myform">Student College:</label>
+                <input id="User" placeholder="Enter College" type="text" required><br>
+                <label for="myform">Student Email:</label>
+                <input id="User" placeholder="Enter Email" type="text" required><br>
+                <label for="myform">Student Address:</label>                
+                <textarea placeholder="Enter Your Address" name="" id="Address" required></textarea>
+                 <br><br>
+                <button type="submit">Send</button>
+            </form>
+            <p id="para"></p>
+            <script>
+              const myform= document.getElementById("myform")
+              const User= document.getElementById("User")
+              const para = document.getElementById("para")
+              function Display(event){
+                 event.preventDefault()
+                  const data = User.value;
+                 para.textContent= "Welcome User: "+data;
+                 User.value = " "
+                }
+             myform.addEventListener('submit',Display)
+           </script>
+        </div>
+    </body>
+</html>

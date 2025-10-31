@@ -1,0 +1,33 @@
+<html>
+    <head>
+        <style>
+            h1{
+                text-align: center;
+                text-decoration: underline;
+
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Event Handeler In Forms Using JS</h1>
+        <form id="myform">
+            <label for="myform">Name:</label>
+            <input id="User" placeholder="Enter Name" type="text" required>
+            <!-- <textarea name="" id=""></textarea> -->
+            <button type="submit">Send</button>
+        </form>
+        <p id="para"></p>
+        <script>
+            const myform= document.getElementById("myform")
+            const User= document.getElementById("User")
+            const para = document.getElementById("para")
+            function Display(event){
+                event.preventDefault()
+                const data = User.value;
+                para.textContent= "Welcome User: "+data;
+                User.value = " "
+            }
+            myform.addEventListener('submit',Display)
+        </script>
+    </body>
+</html>

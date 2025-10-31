@@ -1,0 +1,37 @@
+<html>
+    <head>
+        <style>
+            h1{
+                text-align: center;
+                text-decoration:underline;
+                color:aqua;
+            }
+            #btn{
+                margin-left: 400px;
+                margin-top: 40px;
+                color: blue;
+                background-color:cornsilk;
+            }
+            p{
+                text-align: center;
+                margin-left: 40px;
+                margin-top: 20px;
+                color: green;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Event Handler In Button Using JS</h1>
+        <button  id="btn">clickme</button>
+        <p id="p">Waiting for clickme.......</p>
+        <script>
+            const btn = document.getElementById("btn");
+            const p = document.getElementById("p");
+            function Textchange(){
+                btn.textContent="Clicked :)";
+                p.textContent = "Thank's for Clicking";
+            }
+            btn.addEventListener("click",Textchange);
+        </script>
+    </body>
+</html>

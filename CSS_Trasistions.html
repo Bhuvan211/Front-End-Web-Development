@@ -1,0 +1,38 @@
+<html>
+    <head>
+        <style>
+            h1{
+                color: aqua;
+                text-align: center;
+                text-decoration: underline;
+            }
+            .box ,.login {
+                width: 100px;
+                height: 100px;
+                background-color: coral;
+                transition: width 2s, background 2s;
+            }
+            .box:hover ,.login:hover {
+                width: 200px;
+                background-color: lightpink;
+            }
+            .image-container img{
+                width: 100px;
+                height: 100px;
+                transition: width 2s, background 2s;
+            }
+            .image-container img:hover {
+                width: 200px;
+            }
+        </style>
+
+    </head>
+    <body>
+        <h1>CSS Transitions</h1>
+        <div class="box"></div><br>
+        <div class="login">
+            <button class="login">Login</button>
+        </div><br>
+        <div class="image-container"><img src="./Alliance_University.png" alt=""></div>
+    </body>
+</html>

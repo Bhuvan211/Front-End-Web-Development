@@ -1,0 +1,211 @@
+<html>
+    <head>
+        <title>Shopping App</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <style>
+            .navbar{
+                background-color: aqua;
+                width: 100% ;
+                height: 100px;
+                padding-bottom: 40px;
+                border-bottom-left-radius: 10px;
+                border-bottom-right-radius: 10px;
+                box-shadow: 5px 5px 10px  grey;
+            }
+            @media (max-width:600px) {
+                .Parent {
+                    background-color: lightgreen;
+                    font-size: 16px;
+                }
+            }
+            ul{
+                display: flex;
+                /* flex-direction: row; */
+                justify-content: flex-end;
+                margin-top: -60px;                
+            }
+            @media (max-width:600px) {
+                .Parent {
+                    background-color: lightgreen;
+                    font-size: 16px;
+                }
+            }
+            ul,li{
+                padding: 5px;
+                padding-left: 20px;
+                /* margin-bottom: 10px; */
+            }
+            @media (max-width:600px) {
+                .Parent {
+                    background-color: lightgreen;
+                    font-size: 16px;
+                }
+            }
+            li{
+                list-style:none;
+                font-size: 20px;
+            }
+            @media (max-width:600px) {
+                .Parent {
+                    background-color: lightgreen;
+                    font-size: 16px;
+                }
+            }
+            h1{
+                margin-left: 180px;
+                padding-top: 50px;
+            }
+            @media (max-width:600px) {
+                .Parent {
+                    background-color: lightgreen;
+                    font-size: 16px;
+                }
+            }
+            img{
+                width: 80px;
+                height: 80px;
+                margin-top: -70px;
+                padding-left: 10px;
+                
+            }
+            @media (max-width:600px) {
+                .Parent {
+                    background-color: lightgreen;
+                    font-size: 16px;
+                }
+            }
+            .image-container{
+                margin-top: 70px;
+                width: 100%;
+                height: 100%;
+            }
+            @media (max-width:600px) {
+                .Parent {
+                    background-color: lightgreen;
+                    font-size: 16px;
+                }
+            }
+            .Parent{
+                display: grid;
+                grid-template-rows: 25% 25% 25% 25%;
+                grid-template-columns: 25% 25% 25% 25%;
+                background-color: lightgreen;
+                padding: 50px;
+                border: 1px solid black;
+                margin-top: 20px;
+                box-shadow: 5px 5px 10px grey;
+                border-radius: 10px;
+                text-align: center;
+                height: 30px;
+            }
+            @media (max-width:600px) {
+                .Parent {
+                    background-color: lightgreen;
+                    font-size: 16px;
+                }
+            }
+            .C1,.C2,.C3,.C4{
+                padding: 20px;
+                /* border: 1px solid black; */
+                text-align: center;
+                margin: 20px;
+                transition: width 2s, background 2s;
+            }
+            @media (max-width:600px) {
+                .Parent {
+                    background-color: lightgreen;
+                    font-size: 16px;
+                }
+            }
+            .image-container {
+                width: 100%;
+                height: 500px;
+                box-shadow: 5px 5px 10px grey;
+                border-radius: 10px;
+                margin-right: -20px;
+            }
+            @media (max-width:600px) {
+                .Parent {
+                    background-color: lightgreen;
+                    font-size: 16px;
+                }
+            }
+            .image-container img{
+                width: 100%;
+                height: 100%;
+                border-radius: 10px;
+            }
+            @media (max-width:600px) {
+                .Parent {
+                    background-color: lightgreen;
+                    font-size: 16px;
+                }
+            }
+            .text-container{
+                width: 100%;
+                height: 100px;
+                margin-top: 20px;
+                box-shadow: 5px 5px 10px grey;
+                border-radius: 10px;
+                padding: 20px;
+                font-size: 20px;
+            }
+            @media (max-width:600px) {
+                .Parent {
+                    background-color: lightgreen;
+                    font-size: 16px;
+                }
+            }
+            .text-container p{
+                text-align: center;
+            }
+            @media (max-width:600px) {
+                .Parent {
+                    background-color: lightgreen;
+                    font-size: 16px;
+                }
+            }
+            .video-container video{
+                width: 100%;
+                height: 100%;
+                margin-top: 20px;
+                box-shadow: 5px 5px 10px grey;
+                border-radius: 10px;
+            }
+            
+            @media (max-width:600px) {
+                .Parent {
+                    background-color: lightgreen;
+                    font-size: 16px;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class = "navbar">
+            <h1>Shopping App</h1>
+            <img src="./shopping.jpg" alt="Shopping Logo">
+            <ul>
+                <li>Home </li>
+                <li>Menu </li>
+                <li>Service </li>
+                <li>About us </li>
+            </ul>
+        </div>
+        <div class="Parent">
+            <div class="C1"><img src="./apple.jpg" alt="">Apple</div>
+            <div class="C2"><img src="./banana.jpg" alt="">Banana</div>
+            <div class="C3"><img src="./cherry.jpg" alt="">Cherry</div>
+            <div class="C4"><img src="./date.jpg" alt="">Date</div>
+        </div><br>
+        <div  class="image-container">
+            <img src="./istockphoto-995518546-612x612.jpg" alt="">
+        </div>
+        <div class="text-container">
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+        </div><br>
+        <div class="video-container">
+            <video controls><source src="./video.mp4" type="video/mp4"> </video>
+        </div>
+    </body>
+</html>

@@ -1,0 +1,31 @@
+<html>
+    <head>
+        <title>CSS Grid Layout</title>
+        <style>
+            h1{
+                text-align: center;
+            }
+            .Parent{
+                display: grid;
+                grid-template-rows: 50% 30% 10% 10%;
+                grid-template-columns: 50% 30% 10% 10%;
+                background-color: lightgreen;
+                padding: 50px;
+                border: 1px solid black;
+            }
+            .C1,.C2,.C3,.C4{
+                padding: 20px;
+                border: 1px solid black;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>CSS Grid Layout</h1>
+        <div class="Parent">
+            <div class="C1">Child1</div>
+            <div class="C2">Child2</div>
+            <div class="C3">Child3</div>
+            <div class="C4">Child4</div>
+        </div>
+    </body>
+</html>

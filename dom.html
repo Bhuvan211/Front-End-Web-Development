@@ -1,0 +1,36 @@
+<html>
+    <head>
+        <style>
+            h1{
+                text-align: center;
+                
+            }
+            .btn1{
+                color: #f50a0a;
+                margin-left: 400px;
+                margin-top: 50px;
+            }
+            #output{
+                text-align: center;
+            }
+
+        </style>
+    </head>
+    <body>
+        <h1 id="Header">VIBGYOUR_USING_ARRAY</h1>
+        <button class="btn1" onclick="Text()">Colours</button>
+        <p id="output"></p>
+        <script>
+            function Text(){
+                // let colors = ["Violet", "Indigo", "Blue", "Green", "Yellow", "Orange", "Red"]
+                let colors=[]
+                let c= 7
+                for (i = 0 ; i < c ; i++){
+                    let cl=prompt("Enter the colours:")
+                    colors.push(cl)
+                }
+                document.getElementById("output").innerHTML = "The Colours are :"+colors.join(",");
+            }
+        </script>
+    </body>
+</html>
