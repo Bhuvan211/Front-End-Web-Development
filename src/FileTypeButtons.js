@@ -65,6 +65,11 @@ function FileTypeButtons({ text, exportOptions }) {
     pptx.writeFile('document.pptx');
   };
 
+  // New handler for TXT download
+  const handleTXT = () => {
+    downloadFile('document.txt', text.replace(/<[^>]+>/g, ''));
+  };
+
   return (
     <Stack direction="row" spacing={2} justifyContent="center" className="filetype-buttons">
       <Button variant="contained" color="error" startIcon={<PictureAsPdfIcon />} onClick={handlePDF}>
@@ -75,6 +80,9 @@ function FileTypeButtons({ text, exportOptions }) {
       </Button>
       <Button variant="contained" color="primary" startIcon={<DescriptionIcon />} onClick={handleDOCX}>
         DOCX
+      </Button>
+      <Button variant="contained" color="success" onClick={handleTXT}>
+        TXT
       </Button>
     </Stack>
   );
