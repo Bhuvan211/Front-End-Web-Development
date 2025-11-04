@@ -1,0 +1,12 @@
+﻿import React from 'react';
+import './AIAction.css';
+
+function AIAction({ onAI }) {
+  return (
+    <div className="ai-action">
+      <button onClick={onAI}>AI</button>
+    </div>
+  );
+}
+
+export default AIAction;

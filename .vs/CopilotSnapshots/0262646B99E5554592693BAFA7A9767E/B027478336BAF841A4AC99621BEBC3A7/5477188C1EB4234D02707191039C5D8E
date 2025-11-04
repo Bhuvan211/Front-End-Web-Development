@@ -1,0 +1,14 @@
+﻿import React from 'react';
+import './AIAction.css';
+
+function AIAction({ onSummarize, onParaphrase, onGenerate }) {
+  return (
+    <div className="ai-action">
+      <button onClick={onSummarize}>Summarize</button>
+      <button onClick={onParaphrase}>Paraphrase</button>
+      <button onClick={onGenerate}>Generate Content</button>
+    </div>
+  );
+}
+
+export default AIAction;

@@ -1,0 +1,14 @@
+﻿import React from 'react';
+import './Navbar.css';
+
+function Navbar() {
+  return (
+    <nav className="navbar">
+      <div className="navbar-logo">Logo</div>
+      <input className="navbar-search" type="text" placeholder="Search..." />
+      <div className="navbar-menu">☰</div>
+    </nav>
+  );
+}
+
+export default Navbar;

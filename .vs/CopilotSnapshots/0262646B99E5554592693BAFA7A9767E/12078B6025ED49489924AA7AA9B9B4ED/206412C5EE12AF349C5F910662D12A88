@@ -1,0 +1,29 @@
+﻿import React from 'react';
+import './TemplatePanel.css';
+
+const templates = [
+  { name: 'Blank', content: '' },
+  { name: 'Meeting Notes', content: '<h2>Meeting Notes</h2><ul><li>Attendees:</li><li>Agenda:</li><li>Notes:</li></ul>' },
+  { name: 'Project Plan', content: '<h2>Project Plan</h2><ol><li>Objective</li><li>Milestones</li><li>Timeline</li></ol>' },
+  { name: 'Report', content: '<h2>Report Title</h2><p>Introduction...</p><h3>Findings</h3><ul><li>Finding 1</li><li>Finding 2</li></ul>' },
+];
+
+function TemplatePanel({ onTemplate }) {
+  const handleChange = (e) => {
+    const selected = templates.find(t => t.name === e.target.value);
+    if (selected) onTemplate(selected.content);
+  };
+
+  return (
+    <div className="template-panel">
+      <select className="template-select" onChange={handleChange} defaultValue="">
+        <option value="" disabled>Select Template</option>
+        {templates.map(t => (
+          <option key={t.name} value={t.name}>{t.name}</option>
+        ))}
+      </select>
+    </div>
+  );
+}
+
+export default TemplatePanel;

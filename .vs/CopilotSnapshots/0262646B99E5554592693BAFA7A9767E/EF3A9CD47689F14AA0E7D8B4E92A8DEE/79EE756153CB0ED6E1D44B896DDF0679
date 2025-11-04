@@ -1,0 +1,26 @@
+﻿import React from 'react';
+import './App.css';
+import Navbar from './Navbar';
+import MainEditor from './MainEditor';
+import TemplatePanel from './TemplatePanel';
+
+function App() {
+  const [editorText, setEditorText] = React.useState('');
+
+  // Handler to insert a template
+  const handleTemplate = () => {
+    setEditorText('Sample Template:\n\n- Item 1\n- Item 2\n- Item 3');
+  };
+
+  return (
+    <div className="App">
+      <Navbar />
+      <div style={{ position: 'relative', minHeight: '80vh' }}>
+        <MainEditor text={editorText} setText={setEditorText} />
+        <TemplatePanel onTemplate={handleTemplate} />
+      </div>
+    </div>
+  );
+}
+
+export default App;

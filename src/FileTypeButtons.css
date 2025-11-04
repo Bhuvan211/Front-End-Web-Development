@@ -1,0 +1,29 @@
+.filetype-buttons {
+  display: flex;
+  gap: 1rem;
+  margin: 1rem 0;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.filetype-buttons button {
+  padding: 0.5rem 1.2rem;
+  background: #444;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+@media (max-width: 600px) {
+  .filetype-buttons {
+    gap: 0.4rem;
+    margin: 0.5rem 0;
+  }
+  .filetype-buttons button {
+    padding: 0.4rem 0.7rem;
+    font-size: 0.95rem;
+  }
+}

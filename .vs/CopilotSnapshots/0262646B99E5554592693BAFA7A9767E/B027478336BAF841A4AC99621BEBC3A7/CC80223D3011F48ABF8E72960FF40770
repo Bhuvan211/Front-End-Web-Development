@@ -1,0 +1,23 @@
+﻿import React, { useState } from 'react';
+import './Navbar.css';
+
+function Navbar({ isLoggedIn, onLogin, onLogout, onSignup }) {
+  return (
+    <nav className="navbar">
+      <div className="navbar-logo">Logo</div>
+      <input className="navbar-search" type="text" placeholder="Search..." />
+      <div className="navbar-menu">
+        {isLoggedIn ? (
+          <button className="navbar-btn" onClick={onLogout}>Logout</button>
+        ) : (
+          <>
+            <button className="navbar-btn" onClick={onLogin}>Login</button>
+            <button className="navbar-btn" onClick={onSignup}>Signup</button>
+          </>
+        )}
+      </div>
+    </nav>
+  );
+}
+
+export default Navbar;

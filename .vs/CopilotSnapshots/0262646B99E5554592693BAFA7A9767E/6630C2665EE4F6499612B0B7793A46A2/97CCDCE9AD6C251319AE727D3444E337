@@ -1,0 +1,72 @@
+﻿import React from 'react';
+import './FileTypeButtons.css';
+import { jsPDF } from 'jspdf';
+import { saveAs } from 'file-saver';
+import { Document, Packer, Paragraph, TextRun } from 'docx';
+import pptxgen from 'pptxgenjs';
+
+function downloadFile(filename, content) {
+  const element = document.createElement('a');
+  const file = new Blob([content], { type: 'text/plain' });
+  element.href = URL.createObjectURL(file);
+  element.download = filename;
+  document.body.appendChild(element);
+  element.click();
+  document.body.removeChild(element);
+}
+
+function FileTypeButtons({ text, exportOptions }) {
+  const fontSize = parseInt(exportOptions?.fontSize || 16, 10);
+  const fontFamily = exportOptions?.fontFamily || 'Arial';
+
+  const handlePDF = () => {
+    const doc = new jsPDF();
+    doc.setFont(fontFamily);
+    doc.setFontSize(fontSize);
+    doc.text(text.replace(/<[^>]+>/g, ''), 10, 10); // Remove HTML tags for PDF
+    doc.save('document.pdf');
+  };
+
+  const handleDOCX = () => {
+    const doc = new Document({
+      sections: [
+        {
+          properties: {},
+          children: [
+            new Paragraph({
+              children: [
+                new TextRun({
+                  text: text.replace(/<[^>]+>/g, ''),
+                  font: fontFamily,
+                  size: fontSize * 2, // docx uses half-points
+                }),
+              ],
+            }),
+          ],
+        },
+      ],
+    });
+    Packer.toBlob(doc).then(blob => {
+      saveAs(blob, 'document.docx');
+    });
+  };
+
+  const handlePPT = () => {
+    const pptx = new pptxgen();
+    const slide = pptx.addSlide();
+    slide.addText(text.replace(/<[^>]+>/g, ''), {
+      x: 0.5, y: 0.5, fontSize: fontSize, fontFace: fontFamily,
+    });
+    pptx.writeFile('document.pptx');
+  };
+
+  return (
+    <div className="filetype-buttons">
+      <button onClick={handlePDF}>PDF</button>
+      <button onClick={handlePPT}>PPT</button>
+      <button onClick={handleDOCX}>DOCX</button>
+    </div>
+  );
+}
+
+export default FileTypeButtons;

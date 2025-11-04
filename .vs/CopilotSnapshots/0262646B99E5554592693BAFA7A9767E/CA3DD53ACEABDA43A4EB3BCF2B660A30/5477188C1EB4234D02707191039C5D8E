@@ -1,0 +1,25 @@
+﻿import React from 'react';
+import Stack from '@mui/material/Stack';
+import Button from '@mui/material/Button';
+import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
+import AutorenewIcon from '@mui/icons-material/Autorenew';
+import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
+import './AIAction.css';
+
+function AIAction({ onSummarize, onParaphrase, onGenerate }) {
+  return (
+    <Stack direction="row" spacing={2} justifyContent="center" className="ai-action">
+      <Button variant="contained" color="info" startIcon={<AutoAwesomeIcon />} onClick={onSummarize}>
+        Summarize
+      </Button>
+      <Button variant="contained" color="secondary" startIcon={<AutorenewIcon />} onClick={onParaphrase}>
+        Paraphrase
+      </Button>
+      <Button variant="contained" color="success" startIcon={<AddCircleOutlineIcon />} onClick={onGenerate}>
+        Generate Content
+      </Button>
+    </Stack>
+  );
+}
+
+export default AIAction;

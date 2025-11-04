@@ -1,0 +1,26 @@
+﻿import React from 'react';
+import './MainEditor.css';
+import FileTypeButtons from './FileTypeButtons';
+import AIAction from './AIAction';
+
+function MainEditor({ text, setText }) {
+  // Handler for AI button
+  const handleAI = () => {
+    alert('AI action triggered! (Placeholder)');
+  };
+
+  return (
+    <div className="main-editor">
+      <textarea
+        className="editor-textarea"
+        placeholder="Typed here..."
+        value={text}
+        onChange={e => setText(e.target.value)}
+      />
+      <FileTypeButtons text={text} />
+      <AIAction onAI={handleAI} />
+    </div>
+  );
+}
+
+export default MainEditor;

@@ -1,0 +1,46 @@
+﻿import React from 'react';
+import './App.css';
+import Navbar from './Navbar';
+import MainEditor from './MainEditor';
+import TemplatePanel from './TemplatePanel';
+
+function App() {
+  const [editorText, setEditorText] = React.useState('');
+  const [isLoggedIn, setIsLoggedIn] = React.useState(false);
+
+  // Handler to insert a template
+  const handleTemplate = (templateContent) => {
+    setEditorText(templateContent);
+  };
+
+  // Auth handlers (placeholders)
+  const handleLogin = () => {
+    alert('Login is a placeholder. Real authentication would use Firebase/Auth0/etc.');
+    setIsLoggedIn(true);
+  };
+  const handleSignup = () => {
+    alert('Signup is a placeholder. Real authentication would use Firebase/Auth0/etc.');
+    setIsLoggedIn(true);
+  };
+  const handleLogout = () => {
+    alert('Logged out!');
+    setIsLoggedIn(false);
+  };
+
+  return (
+    <div className="App">
+      <Navbar
+        isLoggedIn={isLoggedIn}
+        onLogin={handleLogin}
+        onSignup={handleSignup}
+        onLogout={handleLogout}
+      />
+      <div style={{ position: 'relative', minHeight: '80vh' }}>
+        <MainEditor text={editorText} setText={setEditorText} />
+        <TemplatePanel onTemplate={handleTemplate} />
+      </div>
+    </div>
+  );
+}
+
+export default App;

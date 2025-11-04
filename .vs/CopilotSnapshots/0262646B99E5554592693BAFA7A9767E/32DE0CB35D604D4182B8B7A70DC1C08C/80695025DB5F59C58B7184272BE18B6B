@@ -1,0 +1,29 @@
+﻿import React from 'react';
+import ReactQuill from 'react-quill';
+import 'react-quill/dist/quill.snow.css';
+import './MainEditor.css';
+import FileTypeButtons from './FileTypeButtons';
+import AIAction from './AIAction';
+
+function MainEditor({ text, setText }) {
+  // Handler for AI button
+  const handleAI = () => {
+    alert('AI action triggered! (Placeholder)');
+  };
+
+  return (
+    <div className="main-editor">
+      <ReactQuill
+        className="editor-textarea"
+        theme="snow"
+        value={text}
+        onChange={setText}
+        placeholder="Typed here..."
+      />
+      <FileTypeButtons text={text} />
+      <AIAction onAI={handleAI} />
+    </div>
+  );
+}
+
+export default MainEditor;

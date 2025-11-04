@@ -1,0 +1,12 @@
+﻿import React from 'react';
+import './TemplatePanel.css';
+
+function TemplatePanel({ onTemplate }) {
+  return (
+    <div className="template-panel">
+      <button className="template-btn" onClick={onTemplate}>Template</button>
+    </div>
+  );
+}
+
+export default TemplatePanel;

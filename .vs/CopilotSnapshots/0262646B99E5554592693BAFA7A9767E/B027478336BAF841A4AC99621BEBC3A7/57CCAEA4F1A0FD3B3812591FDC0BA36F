@@ -1,0 +1,57 @@
+﻿import React from 'react';
+import './FileTypeButtons.css';
+import { jsPDF } from 'jspdf';
+import { saveAs } from 'file-saver';
+import { Document, Packer, Paragraph } from 'docx';
+import pptxgen from 'pptxgenjs';
+
+function downloadFile(filename, content) {
+  const element = document.createElement('a');
+  const file = new Blob([content], { type: 'text/plain' });
+  element.href = URL.createObjectURL(file);
+  element.download = filename;
+  document.body.appendChild(element);
+  element.click();
+  document.body.removeChild(element);
+}
+
+function FileTypeButtons({ text }) {
+  const handlePDF = () => {
+    const doc = new jsPDF();
+    doc.text(text, 10, 10);
+    doc.save('document.pdf');
+  };
+
+  const handleDOCX = () => {
+    const doc = new Document({
+      sections: [
+        {
+          properties: {},
+          children: [
+            new Paragraph(text),
+          ],
+        },
+      ],
+    });
+    Packer.toBlob(doc).then(blob => {
+      saveAs(blob, 'document.docx');
+    });
+  };
+
+  const handlePPT = () => {
+    const pptx = new pptxgen();
+    const slide = pptx.addSlide();
+    slide.addText(text, { x: 0.5, y: 0.5, fontSize: 18 });
+    pptx.writeFile('document.pptx');
+  };
+
+  return (
+    <div className="filetype-buttons">
+      <button onClick={handlePDF}>PDF</button>
+      <button onClick={handlePPT}>PPT</button>
+      <button onClick={handleDOCX}>DOCX</button>
+    </div>
+  );
+}
+
+export default FileTypeButtons;

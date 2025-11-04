@@ -1,0 +1,14 @@
+﻿import React from 'react';
+import './FileTypeButtons.css';
+
+function FileTypeButtons() {
+  return (
+    <div className="filetype-buttons">
+      <button>PDF</button>
+      <button>PPT</button>
+      <button>DOCX</button>
+    </div>
+  );
+}
+
+export default FileTypeButtons;

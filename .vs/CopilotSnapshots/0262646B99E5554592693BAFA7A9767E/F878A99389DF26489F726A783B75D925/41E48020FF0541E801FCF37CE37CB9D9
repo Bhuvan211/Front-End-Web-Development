@@ -1,0 +1,66 @@
+﻿.main-editor {
+  margin: 2rem auto;
+  max-width: 700px;
+  background: #f5f5f5;
+  border-radius: 8px;
+  padding: 2rem 1.5rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  position: relative;
+}
+
+.drag-active {
+  outline: 3px dashed #61dafb;
+  background: #e3f7ff;
+}
+
+.drag-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(97,218,251,0.15);
+  color: #222;
+  font-size: 1.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 10;
+  border-radius: 8px;
+}
+
+.spellcheck-note {
+  margin: 0.5rem 0 1.2rem 0;
+  font-size: 0.95rem;
+  color: #888;
+  text-align: left;
+}
+
+.editor-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.editor-actions button {
+  padding: 0.4rem 1rem;
+  background: #e0e0e0;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.editor-actions button:hover {
+  background: #bdbdbd;
+}
+
+.editor-textarea {
+  width: 100%;
+  min-height: 180px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  padding: 1rem;
+  font-size: 1.1rem;
+  margin-bottom: 1.5rem;
+  resize: vertical;
+}

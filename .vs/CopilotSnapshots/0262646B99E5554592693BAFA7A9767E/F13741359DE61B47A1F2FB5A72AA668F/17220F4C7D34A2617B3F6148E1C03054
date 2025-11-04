@@ -1,0 +1,66 @@
+﻿import React from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import Navbar from './Navbar';
+import MainEditor from './MainEditor';
+import TemplatePanel from './TemplatePanel';
+import Dashboard from './Dashboard';
+import './App.css';
+
+function App() {
+  const [editorText, setEditorText] = React.useState('');
+  const [isLoggedIn, setIsLoggedIn] = React.useState(false);
+  const [theme, setTheme] = React.useState('light');
+
+  // Handler to insert a template
+  const handleTemplate = (templateContent) => {
+    setEditorText(templateContent);
+  };
+
+  // Auth handlers (placeholders)
+  const handleLogin = () => {
+    alert('Login is a placeholder. Real authentication would use Firebase/Auth0/etc.');
+    setIsLoggedIn(true);
+  };
+  const handleSignup = () => {
+    alert('Signup is a placeholder. Real authentication would use Firebase/Auth0/etc.');
+    setIsLoggedIn(true);
+  };
+  const handleLogout = () => {
+    alert('Logged out!');
+    setIsLoggedIn(false);
+  };
+
+  // Theme toggle
+  const handleToggleTheme = () => {
+    setTheme(theme === 'dark' ? 'light' : 'dark');
+  };
+
+  return (
+    <Router>
+      <div className={`App ${theme}-theme`}>
+        <Navbar
+          isLoggedIn={isLoggedIn}
+          onLogin={handleLogin}
+          onSignup={handleSignup}
+          onLogout={handleLogout}
+          theme={theme}
+          onToggleTheme={handleToggleTheme}
+        />
+        <Routes>
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route
+            path="/"
+            element={
+              <div style={{ position: 'relative', minHeight: '80vh' }}>
+                <MainEditor text={editorText} setText={setEditorText} />
+                <TemplatePanel onTemplate={handleTemplate} />
+              </div>
+            }
+          />
+        </Routes>
+      </div>
+    </Router>
+  );
+}
+
+export default App;

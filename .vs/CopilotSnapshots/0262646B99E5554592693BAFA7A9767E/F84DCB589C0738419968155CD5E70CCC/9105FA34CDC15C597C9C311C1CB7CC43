@@ -1,0 +1,31 @@
+﻿import React from 'react';
+import './FileTypeButtons.css';
+import { jsPDF } from 'jspdf';
+
+function downloadFile(filename, content) {
+  const element = document.createElement('a');
+  const file = new Blob([content], { type: 'text/plain' });
+  element.href = URL.createObjectURL(file);
+  element.download = filename;
+  document.body.appendChild(element);
+  element.click();
+  document.body.removeChild(element);
+}
+
+function FileTypeButtons({ text }) {
+  const handlePDF = () => {
+    const doc = new jsPDF();
+    doc.text(text, 10, 10);
+    doc.save('document.pdf');
+  };
+
+  return (
+    <div className="filetype-buttons">
+      <button onClick={handlePDF}>PDF</button>
+      <button onClick={() => downloadFile('document.ppt', text)}>PPT</button>
+      <button onClick={() => downloadFile('document.docx', text)}>DOCX</button>
+    </div>
+  );
+}
+
+export default FileTypeButtons;

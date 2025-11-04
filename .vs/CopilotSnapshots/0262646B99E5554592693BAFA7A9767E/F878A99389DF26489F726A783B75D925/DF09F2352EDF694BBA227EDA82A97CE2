@@ -1,0 +1,44 @@
+﻿import React from 'react';
+import './ExportSettingsModal.css';
+
+function ExportSettingsModal({ isOpen, onClose, options, setOptions }) {
+  if (!isOpen) return null;
+
+  return (
+    <div className="export-settings-modal-backdrop">
+      <div className="export-settings-modal">
+        <h3>Export Settings</h3>
+        <label>
+          Font Size:
+          <select
+            value={options.fontSize}
+            onChange={e => setOptions({ ...options, fontSize: e.target.value })}
+          >
+            <option value="12">12</option>
+            <option value="14">14</option>
+            <option value="16">16</option>
+            <option value="18">18</option>
+            <option value="20">20</option>
+            <option value="24">24</option>
+          </select>
+        </label>
+        <label>
+          Font Family:
+          <select
+            value={options.fontFamily}
+            onChange={e => setOptions({ ...options, fontFamily: e.target.value })}
+          >
+            <option value="Arial">Arial</option>
+            <option value="Times New Roman">Times New Roman</option>
+            <option value="Calibri">Calibri</option>
+            <option value="Courier New">Courier New</option>
+            <option value="Georgia">Georgia</option>
+          </select>
+        </label>
+        <button onClick={onClose}>Close</button>
+      </div>
+    </div>
+  );
+}
+
+export default ExportSettingsModal;
